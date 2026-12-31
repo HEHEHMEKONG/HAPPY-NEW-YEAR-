@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101d33">
+  <meta name="description" content="A little New Year surprise for Jocelyn Richelle Chen.">
+  <title>Little Wishes | Midnight Wishes</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page-shell">
+  <header class="topbar">
+    <div class="brand">MIDNIGHT WISHES</div>
+    <div class="page-count">03 / 4</div>
+  </header>
+  <main><section class="content">
+    
+<div class="eyebrow">Three little wishes for you</div>
+<h2>Little <span class="gold">Wishes</span></h2>
+<p class="subtitle">Tap each card to reveal a wish for the year ahead.</p>
+<div class="wish-grid">
+  <button class="wish-card" type="button" aria-expanded="false">
+    <div class="symbol">✧</div><h3>More happiness</h3>
+    <p class="wish-copy hidden">Semoga ada lebih banyak momen yang membuatmu bahagia.</p>
+    <span class="tap">Tap to reveal</span>
+  </button>
+  <button class="wish-card" type="button" aria-expanded="false">
+    <div class="symbol">☼</div><h3>New opportunities</h3>
+    <p class="wish-copy hidden">Semoga kesempatan baik datang dan membawamu ke hal-hal baru.</p>
+    <span class="tap">Tap to reveal</span>
+  </button>
+  <button class="wish-card" type="button" aria-expanded="false">
+    <div class="symbol">☾</div><h3>Peaceful days</h3>
+    <p class="wish-copy hidden">Semoga kamu selalu punya waktu untuk beristirahat, bertumbuh, dan menikmati proses.</p>
+    <span class="tap">Tap to reveal</span>
+  </button>
+</div>
+<div class="character" style="height:125px;margin-top:12px">
+
+<svg class="snoopy-art" viewBox="0 0 260 190" role="img" aria-label="Ilustrasi anjing putih lucu dengan telinga hitam dan syal emas">
+ <ellipse cx="132" cy="166" rx="74" ry="10" fill="#07111f" opacity=".35"/>
+ <path d="M75 116 Q68 77 103 67 Q128 53 158 68 Q185 80 181 119 Q174 151 129 151 Q87 150 75 116Z" fill="#fffaf0"/>
+ <path d="M85 83 Q53 64 61 105 Q64 133 91 132 Q104 111 85 83Z" fill="#182238"/>
+ <path d="M155 82 Q180 61 188 90 Q193 117 170 128 Q151 117 155 82Z" fill="#182238"/>
+ <ellipse cx="139" cy="99" rx="47" ry="37" fill="#fffaf0"/>
+ <ellipse cx="179" cy="105" rx="20" ry="13" fill="#fffaf0"/>
+ <ellipse cx="194" cy="101" rx="8" ry="6" fill="#17243a"/>
+ <circle cx="151" cy="91" r="3.2" fill="#17243a"/>
+ <path d="M153 111 Q163 120 173 111" fill="none" stroke="#17243a" stroke-width="2" stroke-linecap="round"/>
+ <path d="M97 134 Q127 146 162 133 L169 147 Q132 165 91 147Z" fill="#d9b15f"/>
+ <path d="M111 145 L104 164 Q116 171 127 160 L127 148Z" fill="#c99e4f"/>
+ <path d="M102 119 Q91 135 96 150" fill="none" stroke="#e7dfd0" stroke-width="8" stroke-linecap="round"/>
+ <path d="M111 151 Q102 160 104 169 M155 151 Q166 160 164 168" stroke="#fffaf0" stroke-width="10" stroke-linecap="round"/>
+ <path d="M83 110 Q67 103 65 91" stroke="#17243a" stroke-width="5" stroke-linecap="round"/>
+</svg>
+<span class="star s1">✦</span></div>
+<div class="btn-row"><a class="btn secondary" href="message.html">← Back</a><a class="btn" href="finale.html">One last thing →</a></div>
+
+  </section></main>
+  <footer class="footer">
+    <span>Made with warm wishes · For Jocelyn</span>
+    <div class="footer-controls">
+      <button class="music-btn" id="musicToggle" type="button" aria-pressed="false">♫ Music: Off</button>
+      <audio id="bgMusic" loop preload="none"><source src="assets/soft-instrumental.mp3" type="audio/mpeg"></audio>
+      <span>✦ 2027 ✦</span>
+    </div>
+  </footer>
+</div>
+<script src="script.js"></script>
+<script>
+document.querySelectorAll('.wish-card').forEach(card => {
+  card.addEventListener('click', () => {
+    const copy = card.querySelector('.wish-copy');
+    const reveal = copy.classList.contains('hidden');
+    copy.classList.toggle('hidden');
+    card.setAttribute('aria-expanded', String(reveal));
+    card.querySelector('.tap').textContent = reveal ? 'Tap to hide' : 'Tap to reveal';
+  });
+});
+</script>
+</body>
+</html>

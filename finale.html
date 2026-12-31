@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101d33">
+  <meta name="description" content="A little New Year surprise for Jocelyn Richelle Chen.">
+  <title>The Final Surprise | Midnight Wishes</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page-shell">
+  <header class="topbar">
+    <div class="brand">MIDNIGHT WISHES</div>
+    <div class="page-count">04 / 4</div>
+  </header>
+  <main><section class="content">
+    
+<div class="eyebrow">And one last little surprise...</div>
+<h2>Wishing You a <span class="gold">Beautiful Year</span></h2>
+<p class="subtitle">May this new chapter be kind to you, Jocelyn. May it bring new reasons to smile, learn, and enjoy the little things.</p>
+<div class="fireworks"><span class="burst">✺</span><span class="burst">✧</span><span class="burst">✦</span></div>
+<div class="doghouse" id="doghouse" role="button" tabindex="0" aria-label="Bangunkan Snoopy">
+  <div class="house-roof"></div><div class="house-body"></div><div class="house-door"></div>
+  <svg class="sleepy-dog" id="sleepyDog" viewBox="0 0 150 110" aria-label="Anjing kecil sedang tidur" role="img">
+    <ellipse cx="72" cy="77" rx="48" ry="25" fill="#fffaf0"/>
+    <path d="M36 48 Q12 25 14 57 Q18 82 43 76Z" fill="#17243a"/>
+    <ellipse cx="78" cy="48" rx="43" ry="34" fill="#fffaf0"/>
+    <ellipse cx="112" cy="60" rx="18" ry="12" fill="#fffaf0"/>
+    <ellipse cx="126" cy="57" rx="7" ry="5" fill="#17243a"/>
+    <path d="M60 49 Q65 54 70 49" stroke="#17243a" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M91 49 Q96 54 101 49" stroke="#17243a" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M51 79 Q76 92 103 77" stroke="#d9b15f" stroke-width="9" fill="none" stroke-linecap="round"/>
+  </svg>
+  <span class="sleep-z" id="sleepZ">Z z z</span>
+</div>
+<div class="surprise-text" id="surpriseText" aria-live="polite">Psst... Snoopy is taking a tiny nap. Tap to wake him up!</div>
+<h1 style="font-size:clamp(2.5rem,7vw,4.4rem);margin-top:10px">Happy <span class="gold">New Year!</span></h1>
+<p class="gold" style="letter-spacing:.08em">Jocelyn Richelle Chen ✦</p>
+<div class="btn-row"><a class="btn secondary" href="wishes.html">← Back</a><a class="btn" href="index.html">Start again ↻</a></div>
+
+  </section></main>
+  <footer class="footer">
+    <span>Made with warm wishes · For Jocelyn</span>
+    <div class="footer-controls">
+      <button class="music-btn" id="musicToggle" type="button" aria-pressed="false">♫ Music: Off</button>
+      <audio id="bgMusic" loop preload="none"><source src="assets/soft-instrumental.mp3" type="audio/mpeg"></audio>
+      <span>✦ 2027 ✦</span>
+    </div>
+  </footer>
+</div>
+<script src="script.js"></script>
+<script>
+const house = document.getElementById('doghouse');
+const dog = document.getElementById('sleepyDog');
+const z = document.getElementById('sleepZ');
+const message = document.getElementById('surpriseText');
+let awake = false;
+function wakeSnoopy() {
+  awake = !awake;
+  dog.classList.toggle('awake', awake);
+  z.classList.toggle('hidden', awake);
+  message.textContent = awake ? 'Oops… Happy New Year! ✨' : 'Psst... Snoopy is taking a tiny nap. Tap to wake him up!';
+}
+house.addEventListener('click', wakeSnoopy);
+house.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); wakeSnoopy(); }});
+</script>
+</body>
+</html>
